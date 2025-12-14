@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Timber and Wood</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Updated Lucide Script to UMD build for better compatibility -->
+    <script src="https://unpkg.com/lucide@0.292.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfbf7;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Merriweather', serif;
+        }
+
+        .wood-pattern {
+            background-image: repeating-linear-gradient(45deg, rgba(120, 53, 15, 0.05) 0px, rgba(120, 53, 15, 0.05) 2px, transparent 2px, transparent 12px), linear-gradient(90deg, #fffbeb, #fef3c7);
+        }
+
+        .tab-active {
+            border-bottom: 3px solid #78350f;
+            color: #451a03;
+            font-weight: 700;
+        }
+
+        .tab-inactive {
+            color: #92400e;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-inactive:hover {
+            color: #78350f;
+            background-color: rgba(120, 53, 15, 0.05);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d97706; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b45309; 
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-stone-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-amber-900 text-amber-50 p-4 shadow-lg z-20 flex-shrink-0">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i data-lucide="tree-pine" class="h-8 w-8 text-green-400"></i>
+                <div>
+                    <h1 class="text-xl font-bold leading-tight">CE102: Construction Materials</h1>
+                    <p class="text-xs text-amber-200 uppercase tracking-wider">Module 4: Timber and Wood</p>
+                </div>
+            </div>
+            <div class="hidden md:block text-right text-sm">
+                <p>College of Engineering and Technology</p>
+                <p class="opacity-75">Instructor: Jeo T. Candil</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <nav class="w-20 md:w-64 bg-stone-100 border-r border-stone-200 flex-shrink-0 flex flex-col overflow-y-auto">
+            <div class="p-4 space-y-2">
+                <button onclick="switchTab('intro')" id="nav-intro" class="w-full flex items-center gap-3 p-3 rounded-lg text-amber-900 hover:bg-amber-200 transition-colors bg-amber-200 font-semibold">
+                    <i data-lucide="book-open" class="h-5 w-5"></i>
+                    <span class="hidden md:block">Overview</span>
+                </button>
+                <button onclick="switchTab('anatomy')" id="nav-anatomy" class="w-full flex items-center gap-3 p-3 rounded-lg text-stone-600 hover:bg-stone-200 transition-colors">
+                    <i data-lucide="layers" class="h-5 w-5"></i>
+                    <span class="hidden md:block">Tree Anatomy</span>
+                </button>
+                <button onclick="switchTab('properties')" id="nav-properties" class="w-full flex items-center gap-3 p-3 rounded-lg text-stone-600 hover:bg-stone-200 transition-colors">
+                    <i data-lucide="activity" class="h-5 w-5"></i>
+                    <span class="hidden md:block">Properties</span>
+                </button>
+                <button onclick="switchTab('defects')" id="nav-defects" class="w-full flex items-center gap-3 p-3 rounded-lg text-stone-600 hover:bg-stone-200 transition-colors">
+                    <i data-lucide="alert-triangle" class="h-5 w-5"></i>
+                    <span class="hidden md:block">Defects & Grading</span>
+                </button>
+                <button onclick="switchTab('lab')" id="nav-lab" class="w-full flex items-center gap-3 p-3 rounded-lg text-stone-600 hover:bg-stone-200 transition-colors">
+                    <i data-lucide="calculator" class="h-5 w-5"></i>
+                    <span class="hidden md:block">Lab & Formulas</span>
+                </button>
+                <button onclick="switchTab('quiz')" id="nav-quiz" class="w-full flex items-center gap-3 p-3 rounded-lg text-stone-600 hover:bg-stone-200 transition-colors">
+                    <i data-lucide="help-circle" class="h-5 w-5"></i>
+                    <span class="hidden md:block">Quiz</span>
+                </button>
+            </div>
+            
+            <div class="mt-auto p-4 border-t border-stone-200">
+                <div class="bg-amber-100 p-3 rounded text-xs text-amber-800 hidden md:block">
+                    <strong>Learning Tip:</strong> Use the Lab tab to solve the problems found on page 23 of your module.
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto bg-stone-50 p-4 md:p-8 relative" id="main-content">
+            
+            <!-- SECTION: INTRO -->
+            <div id="intro" class="content-section fade-in max-w-4xl mx-auto space-y-8">
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-stone-200">
+                    <h2 class="text-3xl font-bold text-amber-900 mb-6">Introduction to Timber & Wood</h2>
+                    <p class="text-lg text-stone-700 leading-relaxed mb-6">
+                        While often used interchangeably, "Wood" and "Timber" have distinct meanings in the construction industry. This module covers the analysis, grading, and structural features of wood as a primary construction material.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mt-8">
+                        <div class="bg-green-50 p-6 rounded-lg border border-green-100 relative overflow-hidden group hover:shadow-md transition-all">
+                            <div class="absolute top-0 right-0 p-4 opacity-10">
+                                <i data-lucide="sprout" class="w-24 h-24 text-green-800"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-green-900 mb-2">Wood</h3>
+                            <p class="text-green-800 z-10 relative">Refers to the components that make up a tree. It is the rigid fibrous tissue structure found in trunks and roots. Its biological function is to support growth and transfer nutrients.</p>
+                        </div>
+
+                        <div class="bg-amber-50 p-6 rounded-lg border border-amber-100 relative overflow-hidden group hover:shadow-md transition-all">
+                            <div class="absolute top-0 right-0 p-4 opacity-10">
+                                <i data-lucide="axe" class="w-24 h-24 text-amber-800"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-amber-900 mb-2">Timber</h3>
+                            <p class="text-amber-900 z-10 relative">Refers to wood at any stage <em>after</em> logging. This includes raw materials (logs) or processed materials ready for engineering use.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="text-xl font-bold text-stone-800 mb-4">Learning Outcomes</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <div class="bg-amber-100 p-1 rounded-full text-amber-700 mt-1"><i data-lucide="check" class="w-4 h-4"></i></div>
+                            <span>Analyze and Calculate Bending, Compression, Shear, Tension, and Water content.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="bg-amber-100 p-1 rounded-full text-amber-700 mt-1"><i data-lucide="check" class="w-4 h-4"></i></div>
+                            <span>Understand grading systems for different kinds of wood.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="bg-amber-100 p-1 rounded-full text-amber-700 mt-1"><i data-lucide="check" class="w-4 h-4"></i></div>
+                            <span>Break down the main structural features of a tree.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SECTION: ANATOMY -->
+            <div id="anatomy" class="content-section hidden fade-in max-w-5xl mx-auto">
+                <h2 class="text-3xl font-bold text-amber-900 mb-6">Structural Features of a Tree</h2>
+                
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Interactive Visual -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-amber-900 rounded-full w-64 h-64 mx-auto relative border-4 border-amber-950 shadow-2xl overflow-hidden cursor-pointer wood-pattern" onclick="cycleAnatomy()">
+                            <!-- Representation of rings -->
+                            <div class="absolute inset-2 border-2 border-amber-800/30 rounded-full"></div>
+                            <div class="absolute inset-6 border-2 border-amber-800/30 rounded-full"></div>
+                            <div class="absolute inset-10 border-2 border-amber-800/30 rounded-full"></div>
+                            <div class="absolute inset-14 border-2 border-amber-800/30 rounded-full bg-amber-200"></div> <!-- Sapwood -->
+                            <div class="absolute inset-20 border-2 border-amber-900/50 rounded-full bg-amber-700"></div> <!-- Heartwood -->
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-black rounded-full"></div> <!-- Pith -->
+                            
+                            <!-- Label overlay -->
+                            <div class="absolute bottom-4 left-0 right-0 text-center">
+                                <span class="bg-black/50 text-white px-3 py-1 rounded-full text-xs backdrop-blur-sm">Tap to Rotate Info</span>
+                            </div>
+                        </div>
+                        <p class="text-center text-stone-500 text-sm mt-4">Cross-section visualization</p>
+                    </div>
+
+                    <!-- Details Accordion/List -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="bg-white border-l-4 border-stone-800 p-4 shadow-sm hover:bg-stone-50 transition-colors">
+                            <h4 class="font-bold text-lg">Outer Bark</h4>
+                            <p class="text-stone-600 text-sm">The protective exterior layer. It shields the tree from injury and insects. Like the skin of the tree.</p>
+                        </div>
+                        <div class="bg-white border-l-4 border-amber-700 p-4 shadow-sm hover:bg-stone-50 transition-colors">
+                            <h4 class="font-bold text-lg">Inner Bark (Phloem)</h4>
+                            <p class="text-stone-600 text-sm">Carries food (sugars) made in the leaves down to the branches, trunk, and roots.</p>
+                        </div>
+                        <div class="bg-white border-l-4 border-green-600 p-4 shadow-sm hover:bg-stone-50 transition-colors">
+                            <h4 class="font-bold text-lg">Cambium Layer</h4>
+                            <p class="text-stone-600 text-sm">A microscopic layer of living tissue inside the inner bark. This is where growth occurs, creating new wood (xylem) inward and new bark (phloem) outward.</p>
+                        </div>
+                        <div class="bg-white border-l-4 border-amber-200 p-4 shadow-sm hover:bg-stone-50 transition-colors">
+                            <h4 class="font-bold text-lg">Sapwood</h4>
+                            <p class="text-stone-600 text-sm">The younger, lighter-colored wood. It carries water and minerals up from the roots to the leaves. It is generally less durable than heartwood.</p>
+                        </div>
+                        <div class="bg-white border-l-4 border-amber-900 p-4 shadow-sm hover:bg-stone-50 transition-colors">
+                            <h4 class="font-bold text-lg">Heartwood</h4>
+                            <p class="text-stone-600 text-sm">The central core of the log. It is composed of inactive cells. It is generally darker, denser, and more durable (rot-resistant) than sapwood.</p>
+                        </div>
+                        <div class="bg-white border-l-4 border-black p-4 shadow-sm hover:bg-stone-50 transition-colors">
+                            <h4 class="font-bold text-lg">Pith</h4>
+                            <p class="text-stone-600 text-sm">The small, soft core at the very center of the trunk. It represents the initial growth of the tree.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: PROPERTIES -->
+            <div id="properties" class="content-section hidden fade-in max-w-5xl mx-auto">
+                <h2 class="text-3xl font-bold text-amber-900 mb-6">Properties of Wood</h2>
+                
+                <div class="flex space-x-2 mb-6 overflow-x-auto pb-2">
+                    <button onclick="showPropSub('physical')" id="btn-physical" class="px-4 py-2 bg-amber-800 text-white rounded-lg shadow transition">Physical</button>
+                    <button onclick="showPropSub('mechanical')" id="btn-mechanical" class="px-4 py-2 bg-white text-stone-600 hover:bg-stone-100 rounded-lg shadow transition">Mechanical</button>
+                    <button onclick="showPropSub('thermal')" id="btn-thermal" class="px-4 py-2 bg-white text-stone-600 hover:bg-stone-100 rounded-lg shadow transition">Thermal/Elec</button>
+                </div>
+
+                <!-- Physical Properties -->
+                <div id="sub-physical" class="prop-content space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="p-2 bg-blue-100 rounded-lg text-blue-700"><i data-lucide="droplets" class="w-6 h-6"></i></div>
+                                <h3 class="text-xl font-bold">Moisture Content (MC)</h3>
+                            </div>
+                            <p class="text-stone-600 mb-4">The weight of water in wood expressed as a percentage of the weight of the oven-dry wood.</p>
+                            <ul class="list-disc pl-5 space-y-2 text-sm text-stone-700">
+                                <li><strong>Free Water:</strong> Water held in cell cavities. Loss affects weight but not volume.</li>
+                                <li><strong>Imbibed/Hygroscopic Water:</strong> Water held in cell walls. Loss causes shrinkage.</li>
+                                <li><strong>FSP (Fiber Saturation Point):</strong> ~25-30% MC. The point where all free water is gone, but cell walls are fully saturated. Shrinkage begins below FSP.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="p-2 bg-stone-100 rounded-lg text-stone-700"><i data-lucide="scale" class="w-6 h-6"></i></div>
+                                <h3 class="text-xl font-bold">Density & Specific Gravity</h3>
+                            </div>
+                            <p class="text-stone-600 mb-4">Wood density varies by species and MC. Specific Gravity (SG) is the best index for predicting wood strength.</p>
+                            <div class="bg-amber-50 p-4 rounded text-sm text-amber-900">
+                                <strong>Rule of Thumb:</strong> Higher density usually means higher strength and stiffness.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mechanical Properties -->
+                <div id="sub-mechanical" class="prop-content hidden space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 mb-6">
+                        <h3 class="text-xl font-bold mb-2">Orthotropic Nature</h3>
+                        <p class="text-stone-600">Wood has unique and independent mechanical properties in the directions of three mutually perpendicular axes: Longitudinal, Radial, and Tangential.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-t-4 border-blue-500">
+                            <h4 class="font-bold">Tensile</h4>
+                            <p class="text-xs text-stone-500 mt-2">Force pulling wood apart. Wood is very strong in tension parallel to grain.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-t-4 border-red-500">
+                            <h4 class="font-bold">Compressive</h4>
+                            <p class="text-xs text-stone-500 mt-2">Force crushing wood. Strong parallel to grain, weak perpendicular to grain.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-t-4 border-yellow-500">
+                            <h4 class="font-bold">Shear</h4>
+                            <p class="text-xs text-stone-500 mt-2">Force sliding layers past each other. Wood is weak in shear parallel to grain.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-t-4 border-green-500">
+                            <h4 class="font-bold">Bending (Flexure)</h4>
+                            <p class="text-xs text-stone-500 mt-2">Combination of compression (top) and tension (bottom). Critical for beams.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thermal Properties -->
+                <div id="sub-thermal" class="prop-content hidden space-y-6">
+                     <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                        <h3 class="text-xl font-bold mb-4">Thermal & Electrical</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-bold text-amber-900">Conductivity</h4>
+                                <p class="text-stone-600">Dry wood is a good insulator (poor conductor) of heat and electricity. However, as moisture content increases, electrical conductivity increases drastically.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-amber-900">Expansion</h4>
+                                <p class="text-stone-600">Wood expands when heated and contracts when cooled, but the dimensional change due to moisture content usually overshadows thermal expansion.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: DEFECTS & GRADING -->
+            <div id="defects" class="content-section hidden fade-in max-w-5xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Defects -->
+                    <div>
+                        <h2 class="text-3xl font-bold text-amber-900 mb-6">Wood Defects</h2>
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-lg shadow-sm flex gap-4 items-start">
+                                <div class="bg-stone-200 p-2 rounded-full"><i data-lucide="circle-dot" class="text-stone-600"></i></div>
+                                <div>
+                                    <h4 class="font-bold">Knots</h4>
+                                    <p class="text-sm text-stone-600">Base of a branch embedded in the stem. Reduces strength, especially in tension.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-sm flex gap-4 items-start">
+                                <div class="bg-stone-200 p-2 rounded-full"><i data-lucide="move-horizontal" class="text-stone-600"></i></div>
+                                <div>
+                                    <h4 class="font-bold">Shakes</h4>
+                                    <p class="text-sm text-stone-600">Separation of wood fibers along the grain, usually between annual rings.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-sm flex gap-4 items-start">
+                                <div class="bg-stone-200 p-2 rounded-full"><i data-lucide="maximize" class="text-stone-600"></i></div>
+                                <div>
+                                    <h4 class="font-bold">Checks</h4>
+                                    <p class="text-sm text-stone-600">Cracks extending across annual rings, usually due to uneven drying (seasoning).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grading -->
+                    <div>
+                        <h2 class="text-3xl font-bold text-amber-900 mb-6">Grading</h2>
+                        <div class="bg-amber-50 p-6 rounded-xl border border-amber-200">
+                            <h3 class="text-xl font-bold mb-4">Hardwood vs Softwood</h3>
+                            <div class="space-y-4 text-sm">
+                                <div class="flex justify-between border-b border-amber-200 pb-2">
+                                    <span class="font-bold">Hardwood (Angiosperms)</span>
+                                    <span class="text-stone-600">Broad leaves, seeds in fruit (e.g., Oak, Mahogany)</span>
+                                </div>
+                                <div class="flex justify-between border-b border-amber-200 pb-2">
+                                    <span class="font-bold">Softwood (Gymnosperms)</span>
+                                    <span class="text-stone-600">Needles/Cones (e.g., Pine, Spruce)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 bg-white p-6 rounded-xl border border-stone-200">
+                            <h3 class="text-xl font-bold mb-2">Grading Methods</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-stone-600">
+                                <li><strong>Visual Stress Grading:</strong> Inspector looks for defects (knots, slope of grain) and assigns a grade.</li>
+                                <li><strong>Machine Stress Grading:</strong> Timber is passed through a machine that measures stiffness (modulus of elasticity) directly.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: LAB & CALCULATORS -->
+            <div id="lab" class="content-section hidden fade-in max-w-4xl mx-auto pb-20">
+                <h2 class="text-3xl font-bold text-amber-900 mb-2">Laboratory & Calculations</h2>
+                <p class="text-stone-600 mb-8">Tools derived from Module 4 Analysis and Results (Page 23).</p>
+
+                <!-- Calc Tabs -->
+                <div class="flex border-b border-stone-300 mb-6">
+                    <button class="px-6 py-3 font-semibold text-stone-500 hover:text-amber-800 focus:outline-none border-b-2 border-transparent hover:border-amber-800 transition-all active-calc-tab" onclick="switchCalc('mc')">Moisture Content</button>
+                    <button class="px-6 py-3 font-semibold text-stone-500 hover:text-amber-800 focus:outline-none border-b-2 border-transparent hover:border-amber-800 transition-all" onclick="switchCalc('bending')">Bending Stress (MOR)</button>
+                    <button class="px-6 py-3 font-semibold text-stone-500 hover:text-amber-800 focus:outline-none border-b-2 border-transparent hover:border-amber-800 transition-all" onclick="switchCalc('elasticity')">Elasticity (MOE)</button>
+                </div>
+
+                <!-- 1. Moisture Content Calculator -->
+                <div id="calc-mc" class="calc-panel space-y-6">
+                    <div class="bg-blue-50 border border-blue-100 p-4 rounded-lg mb-4">
+                        <p class="font-mono text-blue-900 text-sm">Formula: MC(%) = [(W_wet - W_dry) / W_dry] × 100</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-stone-700">Original Weight (Wet)</label>
+                                <input type="number" id="mc-wet" class="mt-1 block w-full rounded-md border-stone-300 shadow-sm p-3 border" placeholder="e.g. 150 grams">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-stone-700">Oven-Dry Weight</label>
+                                <input type="number" id="mc-dry" class="mt-1 block w-full rounded-md border-stone-300 shadow-sm p-3 border" placeholder="e.g. 120 grams">
+                            </div>
+                            <button onclick="calcMC()" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">Calculate MC</button>
+                        </div>
+                        <div class="flex items-center justify-center bg-white rounded-xl shadow-inner border border-stone-200 p-8">
+                            <div class="text-center">
+                                <p class="text-sm text-stone-500 uppercase tracking-wide">Moisture Content</p>
+                                <p id="mc-result" class="text-4xl font-bold text-blue-600">--%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. MOR Calculator -->
+                <div id="calc-bending" class="calc-panel hidden space-y-6">
+                    <div class="bg-amber-50 border border-amber-100 p-4 rounded-lg mb-4">
+                        <p class="font-mono text-amber-900 text-sm">Modulus of Rupture (Sr) = (3 × Pmax × L) / (2 × b × h²)</p>
+                        <p class="text-xs text-amber-700 mt-1">Assumes center-point loading on a rectangular beam.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-medium text-stone-700">Maximum Load (Pmax) [N]</label>
+                                <input type="number" id="mor-load" class="mt-1 block w-full rounded border-stone-300 p-2 border">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-stone-700">Span Length (L) [mm]</label>
+                                <input type="number" id="mor-span" class="mt-1 block w-full rounded border-stone-300 p-2 border">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-xs font-medium text-stone-700">Width (b) [mm]</label>
+                                    <input type="number" id="mor-width" class="mt-1 block w-full rounded border-stone-300 p-2 border">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-stone-700">Depth (h) [mm]</label>
+                                    <input type="number" id="mor-depth" class="mt-1 block w-full rounded border-stone-300 p-2 border">
+                                </div>
+                            </div>
+                            <button onclick="calcMOR()" class="w-full bg-amber-600 text-white py-2 rounded-lg hover:bg-amber-700 transition">Calculate Sr</button>
+                        </div>
+                        <div class="flex items-center justify-center bg-white rounded-xl shadow-inner border border-stone-200 p-8">
+                            <div class="text-center">
+                                <p class="text-sm text-stone-500 uppercase tracking-wide">Modulus of Rupture</p>
+                                <p id="mor-result" class="text-4xl font-bold text-amber-600">-- MPa</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. MOE Calculator -->
+                <div id="calc-elasticity" class="calc-panel hidden space-y-6">
+                    <div class="bg-green-50 border border-green-100 p-4 rounded-lg mb-4">
+                        <p class="font-mono text-green-900 text-sm">Modulus of Elasticity (Ef) = (P × L³) / (4 × b × h³ × Δ)</p>
+                        <p class="text-xs text-green-700 mt-1">Measures stiffness. P is load below proportional limit.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-medium text-stone-700">Load (P) [N]</label>
+                                <input type="number" id="moe-load" class="mt-1 block w-full rounded border-stone-300 p-2 border">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-stone-700">Deflection (Δ) [mm]</label>
+                                <input type="number" id="moe-deflection" class="mt-1 block w-full rounded border-stone-300 p-2 border">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-stone-700">Span Length (L) [mm]</label>
+                                <input type="number" id="moe-span" class="mt-1 block w-full rounded border-stone-300 p-2 border">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-xs font-medium text-stone-700">Width (b) [mm]</label>
+                                    <input type="number" id="moe-width" class="mt-1 block w-full rounded border-stone-300 p-2 border">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-stone-700">Depth (h) [mm]</label>
+                                    <input type="number" id="moe-depth" class="mt-1 block w-full rounded border-stone-300 p-2 border">
+                                </div>
+                            </div>
+                            <button onclick="calcMOE()" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">Calculate Ef</button>
+                        </div>
+                        <div class="flex items-center justify-center bg-white rounded-xl shadow-inner border border-stone-200 p-8">
+                            <div class="text-center">
+                                <p class="text-sm text-stone-500 uppercase tracking-wide">Modulus of Elasticity</p>
+                                <p id="moe-result" class="text-4xl font-bold text-green-600">-- MPa</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: QUIZ -->
+            <div id="quiz" class="content-section hidden fade-in max-w-2xl mx-auto">
+                <h2 class="text-3xl font-bold text-amber-900 mb-6">Knowledge Check</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-stone-200" id="quiz-container">
+                    <div id="quiz-question-box">
+                        <span class="text-sm font-bold text-amber-600 tracking-widest uppercase mb-2 block">Question <span id="q-number">1</span>/5</span>
+                        <h3 class="text-xl font-bold text-stone-800 mb-6" id="q-text">Which part of the tree carries water and minerals from roots to leaves?</h3>
+                        <div class="space-y-3" id="q-options">
+                            <!-- Options injected here -->
+                        </div>
+                    </div>
+                    <div id="quiz-result-box" class="hidden text-center">
+                        <div class="mb-4 inline-block p-4 rounded-full bg-amber-100 text-amber-800">
+                            <i data-lucide="award" class="w-12 h-12"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-stone-800 mb-2">Quiz Completed!</h3>
+                        <p class="text-lg text-stone-600 mb-6">You scored <span id="final-score" class="font-bold text-amber-700">0</span> out of 5.</p>
+                        <button onclick="resetQuiz()" class="px-6 py-2 bg-amber-800 text-white rounded hover:bg-amber-900 transition">Try Again</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // --- NAVIGATION LOGIC ---
+        function switchTab(tabId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Show selected section
+            document.getElementById(tabId).classList.remove('hidden');
+            
+            // Update Sidebar styling
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('bg-amber-200', 'font-semibold', 'text-amber-900');
+                btn.classList.add('text-stone-600');
+            });
+            const activeBtn = document.getElementById('nav-' + tabId);
+            activeBtn.classList.add('bg-amber-200', 'font-semibold', 'text-amber-900');
+            activeBtn.classList.remove('text-stone-600');
+
+            // Initialize icons for newly visible content safely
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+
+        // --- PROPERTIES TABS LOGIC ---
+        function showPropSub(subId) {
+            document.querySelectorAll('.prop-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('sub-' + subId).classList.remove('hidden');
+            
+            const btns = ['physical', 'mechanical', 'thermal'];
+            btns.forEach(b => {
+                const btn = document.getElementById('btn-' + b);
+                if(b === subId) {
+                    btn.classList.remove('bg-white', 'text-stone-600');
+                    btn.classList.add('bg-amber-800', 'text-white');
+                } else {
+                    btn.classList.add('bg-white', 'text-stone-600');
+                    btn.classList.remove('bg-amber-800', 'text-white');
+                }
+            });
+        }
+
+        // --- CALCULATOR LOGIC ---
+        function switchCalc(calcId) {
+            document.querySelectorAll('.calc-panel').forEach(el => el.classList.add('hidden'));
+            document.getElementById('calc-' + calcId).classList.remove('hidden');
+            
+            // Note: In a real app we'd toggle tab styles here too, kept simple for brevity
+        }
+
+        function calcMC() {
+            const wet = parseFloat(document.getElementById('mc-wet').value);
+            const dry = parseFloat(document.getElementById('mc-dry').value);
+            if(dry && wet) {
+                const result = ((wet - dry) / dry) * 100;
+                document.getElementById('mc-result').innerText = result.toFixed(2) + "%";
+            }
+        }
+
+        function calcMOR() {
+            const P = parseFloat(document.getElementById('mor-load').value);
+            const L = parseFloat(document.getElementById('mor-span').value);
+            const b = parseFloat(document.getElementById('mor-width').value);
+            const h = parseFloat(document.getElementById('mor-depth').value);
+            
+            if(P && L && b && h) {
+                const Sr = (3 * P * L) / (2 * b * Math.pow(h, 2));
+                document.getElementById('mor-result').innerText = Sr.toFixed(2) + " MPa";
+            }
+        }
+
+        function calcMOE() {
+            const P = parseFloat(document.getElementById('moe-load').value);
+            const L = parseFloat(document.getElementById('moe-span').value);
+            const b = parseFloat(document.getElementById('moe-width').value);
+            const h = parseFloat(document.getElementById('moe-depth').value);
+            const delta = parseFloat(document.getElementById('moe-deflection').value);
+
+            if(P && L && b && h && delta) {
+                const Ef = (P * Math.pow(L, 3)) / (4 * b * Math.pow(h, 3) * delta);
+                document.getElementById('moe-result').innerText = Ef.toFixed(2) + " MPa";
+            }
+        }
+
+        // --- QUIZ LOGIC ---
+        const quizData = [
+            {
+                q: "Which part of the tree carries water and minerals from roots to leaves?",
+                options: ["Heartwood", "Sapwood", "Bark", "Pith"],
+                correct: 1
+            },
+            {
+                q: "What is the Fiber Saturation Point (FSP) roughly?",
+                options: ["10-15%", "25-30%", "50-60%", "5-10%"],
+                correct: 1
+            },
+            {
+                q: "Which property is wood generally strongest in?",
+                options: ["Tension parallel to grain", "Compression perpendicular to grain", "Shear parallel to grain", "Tension perpendicular to grain"],
+                correct: 0
+            },
+            {
+                q: "What is the formula for Moisture Content?",
+                options: ["(Dry - Wet) / Wet", "(Wet - Dry) / Wet", "(Wet - Dry) / Dry", "(Dry - Wet) / Dry"],
+                correct: 2
+            },
+            {
+                q: "Which defect consists of a crack extending across annual rings?",
+                options: ["Shake", "Knot", "Check", "Wane"],
+                correct: 2
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        function loadQuiz() {
+            if(currentQ >= quizData.length) {
+                document.getElementById('quiz-question-box').classList.add('hidden');
+                document.getElementById('quiz-result-box').classList.remove('hidden');
+                document.getElementById('final-score').innerText = score;
+                return;
+            }
+
+            const q = quizData[currentQ];
+            document.getElementById('q-number').innerText = currentQ + 1;
+            document.getElementById('q-text').innerText = q.q;
+            
+            const optionsHtml = q.options.map((opt, idx) => `
+                <button onclick="answerQuiz(${idx})" class="w-full text-left p-3 rounded border border-stone-200 hover:bg-amber-50 hover:border-amber-300 transition">
+                    ${opt}
+                </button>
+            `).join('');
+            
+            document.getElementById('q-options').innerHTML = optionsHtml;
+        }
+
+        function answerQuiz(idx) {
+            if(idx === quizData[currentQ].correct) {
+                score++;
+            }
+            currentQ++;
+            loadQuiz();
+        }
+
+        function resetQuiz() {
+            currentQ = 0;
+            score = 0;
+            document.getElementById('quiz-question-box').classList.remove('hidden');
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            loadQuiz();
+        }
+
+        // --- INITIALIZATION ---
+        // Ensure scripts are loaded before running
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            } else {
+                console.warn('Lucide library not loaded');
+            }
+            loadQuiz();
+        });
+
+    </script>
+</body>
+</html>
